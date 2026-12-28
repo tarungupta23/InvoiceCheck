@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+
+backend/.venv/
+.venv/
+__pycache__/
+.pytest_cache/
+
+frontend/node_modules/
+frontend/dist/
+
+backend/uploads/
+uploads/
+tmp/
+
+docs/InvoiceCheck_Final_Specification.pdf
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
