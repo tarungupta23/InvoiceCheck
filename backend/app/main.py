@@ -2,9 +2,7 @@
 
 from fastapi import FastAPI
 
-from .core.config import load_environment
 
-load_environment()
 app = FastAPI(title="InvoiceCheck")
 
 

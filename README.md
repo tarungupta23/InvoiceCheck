@@ -1,8 +1,16 @@
 # InvoiceCheck
 
 Release Stage A provides a FastAPI health endpoint and a React start page served by Vite.
-Database sessions, migrations, authentication, invoice processing and demo
-seeding are still placeholders. The test and evaluation files are empty scaffolding.
+
+## Demo data
+
+From `backend/`, run `python -m alembic upgrade head` followed by
+`python -m scripts.seed_demo` using the backend virtual environment.
+For known login passwords set `DEMO_EMPLOYEE_PASSWORD` and `DEMO_MANAGER_PASSWORD`
+in `backend/.env` before the first seed. Otherwise passwords are random and discarded.
+Accounts are `employee@invoicecheck.example` and `manager@invoicecheck.example`.
+Reruns preserve passwords and spending. The IT budget uses the current month.
+The five invoices are database fixtures without uploaded files.
 
 ## Backend
 

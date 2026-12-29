@@ -1,11 +1,29 @@
-"""Load local settings without overriding process environment variables."""
+"""Typed application settings. Process variables override backend/.env."""
 
 from pathlib import Path
 
-from dotenv import load_dotenv
+from pydantic import AliasChoices, Field, PositiveInt, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parents[2] / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+
+    DATABASE_URL: SecretStr
+    DATABASE_URL_UNPOOLED: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("DATABASE_URL_UNPOOLED", "DIRECT_DATABASE_URL", "DIRECT_URL"),
+    )
+    JWT_SECRET: SecretStr
+    GEMINI_API_KEY: SecretStr
+    FRONTEND_URL: str
+    MAX_UPLOAD_MB: PositiveInt
+    MAX_UPLOAD_PAGES: PositiveInt
 
 
-def load_environment() -> None:
-    load_dotenv(BACKEND_DIR / ".env")
+settings = Settings()
