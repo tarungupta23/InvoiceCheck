@@ -23,6 +23,13 @@ class ItemOut(ExtractedItem):
     id: int
 
 
+class CheckOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    check_name: str
+    result: str
+    details: str | None
+
+
 class InvoiceDetail(InvoiceSummary):
     vendor_gstin: str | None
     invoice_date: date | None
@@ -33,3 +40,4 @@ class InvoiceDetail(InvoiceSummary):
     updated_at: datetime
     raw_extraction: dict | None
     items: list[ItemOut]
+    verification_results: list[CheckOut]

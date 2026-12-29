@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import department_scope, get_current_user, require_roles
-from app.models import Invoice, InvoiceItem, User
+from app.models import Invoice, InvoiceItem, User, VerificationResult
+from app.services.approval_service import submit_invoice
 from app.schemas.invoice import InvoiceDetail, InvoiceSummary
 from app.services.extraction_service import extract_invoice
 from app.utils.file_handler import read_upload
@@ -26,7 +27,17 @@ def detail(db: Session, invoice: Invoice) -> InvoiceDetail:
     items = db.scalars(select(InvoiceItem).where(
         InvoiceItem.invoice_id == invoice.id
     ).order_by(InvoiceItem.id)).all()
-    return InvoiceDetail.model_validate({**vars(invoice), "items": items})
+    checks = db.scalars(select(VerificationResult).filter_by(invoice_id=invoice.id)
+                        .order_by(VerificationResult.id)).all()
+    return InvoiceDetail.model_validate({
+        **vars(invoice), "items": items, "verification_results": checks,
+    })
+
+
+@router.post("/{id}/submit", response_model=InvoiceSummary)
+def submit(id: int, user: User = Depends(require_roles("employee")),
+           db: Session = Depends(get_db)):
+    return submit_invoice(db, id, user)
 
 
 @router.post("/upload", status_code=201)

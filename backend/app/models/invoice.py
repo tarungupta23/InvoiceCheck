@@ -24,6 +24,7 @@ class Invoice(Base):
     total_amount: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
     file_path: Mapped[str]
     file_hash: Mapped[str] = mapped_column(String(64), index=True)
+    file_sha256: Mapped[str | None] = mapped_column(String(64), index=True)
     status: Mapped[str] = mapped_column(index=True)
     raw_extraction: Mapped[dict | None] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(

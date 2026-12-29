@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
-from app.routers import auth, invoices
+from app.routers import approvals, auth, budgets, invoices
 
 app = FastAPI(title="InvoiceCheck")
 app.add_middleware(
@@ -19,8 +19,10 @@ app.add_middleware(
 # Each router defines its own /api prefix.
 app.include_router(auth.router)
 app.include_router(invoices.router)
+app.include_router(approvals.router)
+app.include_router(budgets.router)
 
-# TODO: Mount approvals, budgets, dashboard and departments once their endpoints
+# TODO: Mount dashboard and departments once their endpoints
 # and role/department access checks are implemented.
 
 
