@@ -19,8 +19,9 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("DATABASE_URL_UNPOOLED", "DIRECT_DATABASE_URL", "DIRECT_URL"),
     )
-    JWT_SECRET: SecretStr
+    JWT_SECRET: SecretStr = Field(min_length=1)
     GEMINI_API_KEY: SecretStr
+    GEMINI_MODEL: str = "gemini-3.5-flash"
     FRONTEND_URL: str
     MAX_UPLOAD_MB: PositiveInt
     MAX_UPLOAD_PAGES: PositiveInt

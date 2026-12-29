@@ -11,8 +11,8 @@ class InvoiceItem(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     invoice_id: Mapped[int] = mapped_column(ForeignKey("invoices.id"), index=True)
-    description: Mapped[str]
-    quantity: Mapped[Decimal] = mapped_column(Numeric(18, 4))
-    unit_price: Mapped[Decimal] = mapped_column(Numeric(18, 4))
+    description: Mapped[str | None]
+    quantity: Mapped[Decimal | None] = mapped_column(Numeric(18, 4))
+    unit_price: Mapped[Decimal | None] = mapped_column(Numeric(18, 4))
     tax_rate: Mapped[Decimal | None] = mapped_column(Numeric(9, 4))
-    amount: Mapped[Decimal] = mapped_column(Numeric(18, 2))
+    amount: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
